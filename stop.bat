@@ -60,7 +60,6 @@ echo.
 echo ======================================================================
 echo Done. Saved and stopped DialySense AI.
 echo ======================================================================
-timeout /t 1 /nobreak >nul
 exit /b 0
 
 :stop_port
@@ -73,7 +72,7 @@ for /f "usebackq delims=" %%P in (`powershell -NoProfile -Command "Get-NetTCPCon
         set "FOUND=1"
         echo Stopping %LABEL% ^(Port %PORT%, PID %%P^)...
         taskkill /PID %%P /T >nul 2>&1
-        timeout /t 1 /nobreak >nul
+        ping -n 2 127.0.0.1 >nul
         taskkill /PID %%P /T /F >nul 2>&1
         echo   [OK] Stopped PID %%P
     )
